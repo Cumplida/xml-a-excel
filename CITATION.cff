@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Si usa este repositorio, cítelo como se indica aquí. Autor: Cumplida."
+title: "xml-a-excel: conversión de CFDI a Excel en el navegador"
+abstract: "Convierte los XML de CFDI 4.0 y 3.3, sueltos o en ZIP, en un libro de Excel con comprobantes, conceptos, pagos, nómina, resumen y avisos, sin que los archivos salgan del navegador."
+type: software
+authors:
+  - name: "Cumplida"
+    website: "https://cumplida.com"
+    email: "hola@cumplida.com"
+    city: "Zapopan"
+    region: "Jalisco"
+    country: "MX"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/Cumplida/xml-a-excel"
+url: "https://cumplida.github.io/xml-a-excel/"
+keywords:
+  - "CFDI"
+  - "XML"
+  - "Excel"
+  - "SAT"
+  - "México"
+  - "contabilidad"

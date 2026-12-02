@@ -1,0 +1,49 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Hojas, .xlsx y cuadre (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - name: Pruebas (incluye 300 XML generados cuadrados con pruebas/cuadrar.py)
+        run: npm test
+
+  lector:
+    name: cfdi-lector es la versión fija
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docs/lib/cfdi-lector.js es idéntico al de su etiqueta en github.com/Cumplida/cfdi-lector
+        run: python3 herramientas/actualizar-lector.py --revisar --remoto
+
+  pagina:
+    name: La página no se conecta a nada con datos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Política de seguridad, versión fija de JSZip con SRI y sin analítica
+        run: |
+          grep -q "connect-src 'none'" docs/index.html
+          grep -q "form-action 'none'" docs/index.html
+          grep -q 'jszip/3.10.1/jszip.min.js" integrity="sha512-' docs/index.html
+          ! grep -RIniE "google-analytics|googletagmanager|gtag\(|plausible|posthog|segment\.com|hotjar|clarity\.ms|sendBeacon|XMLHttpRequest" docs/
+          ! grep -RnE "fetch\(" docs/app.js docs/convertir.js docs/xlsx.js

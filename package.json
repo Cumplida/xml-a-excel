@@ -1,0 +1,11 @@
+{
+  "name": "xml-a-excel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Convierta los XML de sus CFDI a Excel en su navegador. Este package.json sólo sirve para las pruebas; la herramienta es la página estática de docs/.",
+  "license": "MIT",
+  "author": "Cumplida <hola@cumplida.com> (https://cumplida.com)",
+  "type": "module",
+  "scripts": { "test": "node --test pruebas/convertir.test.mjs" },
+  "devDependencies": { "jszip": "3.10.1" }
+}
